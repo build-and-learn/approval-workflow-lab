@@ -1,5 +1,10 @@
 {
   "name": "approval-workflow-lab",
+  "private": true,
+  "workspaces": [
+    "apps/backend",
+    "apps/frontend"
+  ],
   "version": "1.0.0",
   "description": "A practice project for building and exploring approval workflows, role-based access, and process automation.",
   "main": "index.js",
