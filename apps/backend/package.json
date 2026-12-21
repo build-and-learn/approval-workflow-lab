@@ -1,0 +1,13 @@
+{
+  "name": "@approval-workflow/backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:api": "tsoa spec-and-routes",
+    "dev": "npm run generate:api && tsx watch src/server.ts",
+    "build": "npm run generate:api && tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit"
+  }
+}
