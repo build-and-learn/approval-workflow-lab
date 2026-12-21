@@ -20,6 +20,7 @@
     "routesDir": "src/generated",
     "basePath": "/api",
     "middleware": "express",
-    "authenticationModule": "./src/middleware/tsoa-authentication.ts"
+    "authenticationModule": "./src/middleware/tsoa-authentication.ts",
+    "esm": true
   }
 }
