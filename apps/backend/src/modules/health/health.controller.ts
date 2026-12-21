@@ -5,10 +5,17 @@ import {
   Tags
 } from "tsoa";
 
+import { AppDataSource } from "../../database/data-source.js";
+
 interface HealthResponse {
   status: string;
   service: string;
   timestamp: string;
+}
+
+interface DatabaseHealthResponse {
+  status: string;
+  database: string;
 }
 
 @Route("health")
@@ -22,5 +29,33 @@ export class HealthController extends Controller {
       service: "approval-workflow-api",
       timestamp: new Date().toISOString()
     };
+  }
+
+  @Get("database")
+  public async getDatabaseHealth(): Promise<DatabaseHealthResponse> {
+    if (!AppDataSource.isInitialized) {
+      this.setStatus(503);
+
+      return {
+        status: "disconnected",
+        database: AppDataSource.options.type
+      };
+    }
+
+    try {
+      await AppDataSource.query("SELECT 1");
+
+      return {
+        status: "connected",
+        database: AppDataSource.options.type
+      };
+    } catch {
+      this.setStatus(503);
+
+      return {
+        status: "disconnected",
+        database: AppDataSource.options.type
+      };
+    }
   }
 }
