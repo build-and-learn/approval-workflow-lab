@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import type { DataSourceOptions } from "typeorm";
 import { User } from "../database/entities/user.entity.js";
+import { ApprovalRequest } from "../database/entities/approval-request.entity.js";
 
 type DatabaseType = "postgres" | "mysql" | "mssql";
 
@@ -36,7 +37,7 @@ export function getDatabaseConfig(): DataSourceOptions {
     synchronize: false,
     logging: process.env.DB_LOGGING === "true",
 
-    entities: [User],
+    entities: [User, ApprovalRequest],
     migrations: [migrationPattern],
   };
 

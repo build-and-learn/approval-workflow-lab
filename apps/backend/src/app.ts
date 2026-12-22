@@ -65,4 +65,21 @@ app.use((
   res.status(status).json({
     message: "Internal server error"
   });
+
+
+  if (error instanceof Error && "status" in error) {
+  const status = Number(error.status);
+
+  if (
+    Number.isInteger(status) &&
+    status >= 400 &&
+    status < 500
+  ) {
+    res.status(status).json({
+      message: error.message
+    });
+    return;
+  }
+}
 });
+
