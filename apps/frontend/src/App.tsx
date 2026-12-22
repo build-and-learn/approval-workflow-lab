@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth0 } from "@auth0/auth0-react";
-
+import { CreateRequestForm } from "./features/requests/CreateRequestForm";
 interface CurrentUser {
   auth0Id: string;
   authenticated: true;
@@ -121,6 +121,8 @@ function App() {
           >
             Log out
           </button>
+
+          <CreateRequestForm />
         </>
       )}
     </main>

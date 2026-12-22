@@ -56,6 +56,15 @@
 				"type": "object",
 				"additionalProperties": false
 			},
+			"RequestStatus": {
+				"enum": [
+					"DRAFT",
+					"PENDING",
+					"APPROVED",
+					"REJECTED"
+				],
+				"type": "string"
+			},
 			"RequestDto": {
 				"properties": {
 					"id": {
@@ -68,14 +77,28 @@
 						"type": "string"
 					},
 					"status": {
+						"$ref": "#/components/schemas/RequestStatus"
+					},
+					"requesterId": {
 						"type": "string"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
 					}
 				},
 				"required": [
 					"id",
 					"title",
 					"description",
-					"status"
+					"status",
+					"requesterId",
+					"createdAt",
+					"updatedAt"
 				],
 				"type": "object",
 				"additionalProperties": false
@@ -190,8 +213,42 @@
 			}
 		},
 		"/requests": {
+			"post": {
+				"operationId": "CreateRequest",
+				"responses": {
+					"201": {
+						"description": "Created",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/RequestDto"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Requests"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateRequestDto"
+							}
+						}
+					}
+				}
+			},
 			"get": {
-				"operationId": "GetRequests",
+				"operationId": "GetMyRequests",
 				"responses": {
 					"200": {
 						"description": "Ok",
@@ -210,14 +267,20 @@
 				"tags": [
 					"Requests"
 				],
-				"security": [],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
 				"parameters": []
-			},
-			"post": {
-				"operationId": "CreateRequest",
+			}
+		},
+		"/requests/{id}": {
+			"get": {
+				"operationId": "GetRequest",
 				"responses": {
-					"201": {
-						"description": "Created",
+					"200": {
+						"description": "Ok",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -230,18 +293,56 @@
 				"tags": [
 					"Requests"
 				],
-				"security": [],
-				"parameters": [],
-				"requestBody": {
-					"required": true,
-					"content": {
-						"application/json": {
-							"schema": {
-								"$ref": "#/components/schemas/CreateRequestDto"
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/requests/{id}/submit": {
+			"post": {
+				"operationId": "SubmitRequest",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/RequestDto"
+								}
 							}
 						}
 					}
-				}
+				},
+				"tags": [
+					"Requests"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
 			}
 		},
 		"/health": {
