@@ -20,7 +20,7 @@ jobs:
           cache-dependency-path: package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --include=optional
 
       - name: Build backend
         run: npm run build --workspace=@approval-workflow/backend
