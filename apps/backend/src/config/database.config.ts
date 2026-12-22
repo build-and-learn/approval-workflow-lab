@@ -1,4 +1,6 @@
+import { fileURLToPath } from "node:url";
 import type { DataSourceOptions } from "typeorm";
+import { User } from "../database/entities/user.entity.js";
 
 type DatabaseType = "postgres" | "mysql" | "mssql";
 
@@ -16,6 +18,12 @@ function getDatabaseType(): DatabaseType {
   return type;
 }
 
+
+const migrationPattern = fileURLToPath(
+  new URL("../database/migrations/*{.ts,.js}", import.meta.url)
+);
+
+
 export function getDatabaseConfig(): DataSourceOptions {
   const type = getDatabaseType();
 
@@ -28,8 +36,8 @@ export function getDatabaseConfig(): DataSourceOptions {
     synchronize: false,
     logging: process.env.DB_LOGGING === "true",
 
-    entities: ["src/database/entities/*.ts"],
-    migrations: ["src/database/migrations/*.ts"]
+    entities: [User],
+    migrations: [migrationPattern],
   };
 
   switch (type) {

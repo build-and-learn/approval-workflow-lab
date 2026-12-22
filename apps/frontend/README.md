@@ -1,5 +1,15 @@
 # React + TypeScript + Vite
 
+## Auth0 setup
+
+Set `VITE_AUTH0_DOMAIN`, `VITE_AUTH0_CLIENT_ID`, and `VITE_AUTH0_AUDIENCE` in
+`apps/frontend/.env`. The audience must match `AUTH0_AUDIENCE` in the backend.
+In the Auth0 application, allow `http://localhost:5173` as a callback, logout,
+and web origin URL. Enable refresh token rotation for the application and
+offline access for the API.
+The frontend stores its Auth0 token cache in local storage to preserve login
+across page reloads.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

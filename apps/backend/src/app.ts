@@ -52,7 +52,17 @@ app.use((
 
   console.error(error);
 
-  res.status(500).json({
+  const status =
+    typeof error === "object" &&
+    error !== null &&
+    "status" in error &&
+    typeof error.status === "number" &&
+    error.status >= 400 &&
+    error.status < 600
+      ? error.status
+      : 500;
+
+  res.status(status).json({
     message: "Internal server error"
   });
 });
