@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "postgres": {
+      "type": "local",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost:5333"]
+    },
+    "auth0": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@auth0/auth0-mcp-server",
+        "run",
+        "--read-only",
+        "--tools",
+        "auth0_list_*,auth0_get_*"
+      ],
+      "env": {
+        "DEBUG": "auth0-mcp"
+      }
+    }
+  }
+}
